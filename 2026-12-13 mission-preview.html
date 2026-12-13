@@ -82,12 +82,11 @@ aside{display:block!important}
   .stepper nav{padding:8px 4px}
   .notice{padding-bottom:11px}
   .panel{padding:14px 12px}
-  .panel-title{margin-bottom:12px;gap:10px}
+  .panel[data-step]{padding:0 1px;border:0;background:transparent}
+  .panel[data-step] .panel-title{margin:0 4px 10px;gap:10px}
   .panel-title>div{min-width:0}
   .panel-title h2{font-size:19px}
-  .panel-title p{margin-top:4px}
-  [data-step="0"]{padding:0 1px;border:0;background:transparent}
-  [data-step="0"] .panel-title{margin:0 4px 10px}
+  .panel-title p{margin-top:4px;font-size:13px}
   [data-step="0"] .panel-title p,[data-step="0"] .required-note{display:none}
   .missions{gap:0;border:1px solid var(--line);border-radius:12px;background:#fff}
   .mission-card{
@@ -125,7 +124,63 @@ aside{display:block!important}
   .mission-facts .fee-row{grid-column:3;grid-row:1}
   .fee-row dd{font-size:14px;letter-spacing:0}
   .form-footer{margin-top:12px;padding-top:10px}
-  .upload-area{padding:16px 12px}
+  .subheading{align-items:center;margin:13px 4px 8px}
+  .subheading h3{font-size:15px;line-height:1.4}
+  .subheading .field-progress{font-size:12px;color:var(--muted)}
+
+  .panel[data-step] :is(.fields,.review-summary,.review-list,.payment-final){
+    background:#fff;border:1px solid var(--line);border-radius:12px
+  }
+  .panel[data-step] .fields{padding:12px;gap:13px}
+  .field{font-size:14px;line-height:1.45}
+  .fields :is(input:not([type=file]),textarea){
+    margin-top:5px;padding:8px 10px;min-height:44px;font-size:16px;line-height:1.45
+  }
+  .field-help,.count{margin-top:4px;color:var(--muted)}
+
+  .upload-area{margin-top:5px;padding:10px;text-align:left}
+  .upload-area :is(.upload-icon,strong){display:none}
+  .upload-area p{margin:0;color:var(--muted)}
+  .upload-area input{margin:6px 0;font-size:13px}
+  .upload-area input::file-selector-button{min-height:40px}
+  .file-preview{margin-top:7px;padding:8px;gap:8px}
+  .file-preview img{width:36px;height:36px}
+  .file-preview button{min-height:36px;flex-shrink:0}
+
+  #editDetails{white-space:nowrap;min-height:40px;padding:7px 11px;font-size:13px}
+  .panel[data-step="3"] :is(.review-summary,.review-list){padding:2px 12px;margin:0 0 10px}
+  .review-summary dl>div,.review-list>div{
+    grid-template-columns:5rem minmax(0,1fr);gap:8px;
+    padding:8px 0;font-size:14px;line-height:1.45
+  }
+  .review-summary dl>div+div{border-top:1px solid var(--line)}
+  .review-list>div:last-child{border-bottom:0}
+  .review-summary dt,.review-list dt{color:var(--muted)}
+  .review-summary dt::after{content:none}
+
+  [data-step="3"] .payment-final{margin:0;padding:12px;color:var(--ink)}
+  [data-step="3"] .payment-final-heading{
+    flex-flow:row wrap;align-items:center;justify-content:space-between;gap:6px
+  }
+  [data-step="3"] .payment-final h3{font-size:16px}
+  [data-step="3"] .payment-kicker{display:none}
+  [data-step="3"] .payment-state{
+    padding:3px 7px;background:var(--soft);color:var(--muted);border-color:var(--line)
+  }
+  [data-step="3"] .final-fee{padding:10px 0;border-color:var(--line)}
+  [data-step="3"] .final-fee>strong{font-size:18px}
+  [data-step="3"] .final-fee>span,[data-step="3"] .payment-grid dt{
+    font-size:13px;color:var(--muted)
+  }
+  [data-step="3"] .payment-grid{margin-top:10px;gap:9px}
+  [data-step="3"] .payment-grid dd{font-size:14px;color:var(--ink);letter-spacing:normal}
+  [data-step="3"] .payment-final .copy-button{
+    margin-top:8px;border:1px solid var(--line);padding:7px 10px;min-height:40px
+  }
+  [data-step="3"] .payment-confirmation{
+    border-color:var(--line);padding-top:8px;margin-top:9px;color:var(--muted);font-size:13px
+  }
+  .review-note{margin:9px 4px 0;padding:0;background:transparent;color:var(--muted)}
 }
 </style>
 </head>
